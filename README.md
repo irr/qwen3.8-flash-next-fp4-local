@@ -1,5 +1,7 @@
 # Qwen3.8-Flash-Next FP4 — Local Serving on DGX Spark
 
+[![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-blue.svg)](LICENSE)
+
 Scripts to serve [`nvidia/Qwen3.8-Flash-Next-FP4-Local`](https://huggingface.co/nvidia/Qwen3.8-Flash-Next-FP4-Local) on a single **NVIDIA DGX Spark (GB10, `sm_121a`)** with vLLM, using the [`eugr/spark-vllm-b12x`](https://hub.docker.com/r/eugr/spark-vllm-b12x) container image. The server exposes an **OpenAI-compatible API** with reasoning parsing, tool calling, MTP speculative decoding and optional **YaRN** context extension beyond the native 262,144 tokens.
 
 ## Contents
@@ -210,3 +212,7 @@ docker rm -f qwen38-flash-next         # remove
 - **Out of memory / KV cache too small**: lower `MAX_MODEL_LEN` or `MAX_NUM_SEQS`, or adjust `GPU_MEMORY_UTILIZATION`.
 - **Port already in use**: the container uses host networking, so pick another port with `PORT=...`.
 - **Speculative decoding problems**: run with `MTP_TOKENS=0` to rule it out.
+
+## License
+
+Released under the **MIT + NO CLAUDE License (`MITNC-1.0`, `LicenseRef-MITNC-1.0`)** — see [`LICENSE`](LICENSE). Permissive MIT-style rights (use, copy, modify, merge, publish, distribute, sublicense, and/or sell, including commercial and research use) are granted to everyone except Excluded Parties as defined in Section 2 of [`LICENSE`](LICENSE).
